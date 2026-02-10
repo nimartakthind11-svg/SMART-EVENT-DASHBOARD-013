@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Event Dashbaord</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dce4dc, #f4e7f3);
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            color: rgb(20, 13, 81);
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .Container1 {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .Container2{
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .card{
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #3d709f;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #635f5f;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .add-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(to right, #e2f7a9, #55c2ff);
+            color: rgb(26, 13, 13);
+            cursor: pointer;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .actions button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(to right, #e2f7a9, #55c2ff);
+            color: rgb(27, 13, 13);
+            cursor: pointer;
+        }
+
+        .event-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .event-card {
+            background: #e9edf5;
+            padding: 15px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .event-card h4 {
+            margin: 0 0 5px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #9dc9ed;
+            color: white;
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin: 5px 0;
+        }
+
+        .del-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #a71056;
+            color: white;
+            border: none;
+            border-radius: 50%;  
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+        .dom-card {
+            grid-column: span 2;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            
+        }
+
+        .output {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            border: 2px solid #349368;
+            background: #dfe6ff;
+        }
+    </style>
+</head>
+
+<body>
+    <header> Smart Event Dashboard</header>
+    <div class="Container1">
+
+        <!-- 1ST CONTAINER -->
+        <div class="card">
+            <h3>Add New Event</h3>
+
+            <form action="">
+                <label for="eventTitle">Event Title :</label>
+                <input type="text" name="" id="eventTitle">
+
+                <label for="eventDate">Event Date :</label>
+                <input type="date" name="" id="eventDate">
+
+                <label for="eventCategory">Event Category :</label>
+                <select name="" id="eventCategory">
+                    <option value="Conference">Conference</option>
+                    <option value="Webinar">Webinar</option>
+                    <option value="Meetup">Meetup</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Social">Social</option>
+                </select>
+
+                <label for="eventDescription">Event Description :</label>
+                <textarea name="" id="eventDescription" rows="3"></textarea>
+
+                <button class="add-btn" type="submit">Add Event</button>
+            </form>
+        </div>
+
+        <!-- 2ND CONTAINER -->
+        <div class="Container2">
+            <h3>My Events</h3>
+
+            <div class="actions">
+                <button id="clearBtn">Clear All Events</button>
+                <button id="sampleBtn">Add Sample Events</button>
+            </div>
+
+            <div class="event-container">
+                <h4>No Events Yet</h4>
+            </div>
+
+        </div>
+
+        <!-- 3RD CONTAINER -->
+        <div class="dom-card">
+            <h3>DOM Manipulation Demo</h3>
+            <div class="output" id="output">You Pressed: Shift</div>
+        </div>
+
+    </div>
+
+
+
+    <script>
+        let form = document.querySelector("form");
+        let eventTitle = document.querySelector("#eventTitle");
+        let eventDate = document.querySelector("#eventDate");
+        let eventCategory = document.querySelector("#eventCategory");
+        let eventDescription = document.querySelector("#eventDescription");
+        let eventContainer = document.querySelector(".event-container");
+        let clearBtn = document.querySelector("#clearBtn");
+        let sampleBtn = document.querySelector("#sampleBtn");
+
+
+        let isEmpty = true;
+
+        // FORM SUBMISSION:
+        function addEventFunction(event) {
+            event.preventDefault();
+            let card = document.createElement("div");
+            card.className = "event-card";
+            card.innerHTML = `<button class="del-btn">X</button>
+                            <h4>${eventTitle.value}</h4>
+                            <span>${eventDate.value}</span><br>
+                            <span>${eventCategory.value}</span><br>
+                            <p>${eventDescription.value}</p>`;
+
+            if (isEmpty) {
+                eventContainer.innerHTML = "";
+                isEmpty = false;
+            }
+            eventContainer.appendChild(card);
+            form.reset();
+
+        }
+        form.addEventListener("submit", addEventFunction)
+
+        // HANDLING CARD CLICK
+        function handleCardClick(event) {
+
+            // DELETE CARD
+            if (event.target.classList.contains("del-btn")) {
+                event.target.parentElement.remove();
+                return;
+            }
+
+            // HIGHLIGHTING THE CARD
+            const card = event.target.closest(".event-card");
+            if (card) {
+                card.classList.toggle("highlight");
+            }
+        }
+        eventContainer.addEventListener("click", handleCardClick);
+
+
+        //CLEAR ALL EVENTS
+        function clearAllEvents() {
+            eventContainer.innerHTML = "<h4>No Events Yet</h4>";
+            isEmpty = true;
+        }
+        clearBtn.addEventListener("click", clearAllEvents);
+
+        // ADD SAMPLE EVENT
+        function addSampleEvent() {
+            if (isEmpty) {
+                eventContainer.innerHTML = "";
+                isEmpty = false;
+            }
+
+            let sample = document.createElement("div");
+            sample.className = "event-card";
+            sample.innerHTML = `<button class="del-btn">X</button>
+                                <h4>JAVASCRIPT WORKSHOP</h4>
+                                <span>2026-02-11</span><br>
+                                <span>Workshop</span><br>
+                                <p>Javascipt learning session</p>`;
+            eventContainer.appendChild(sample);
+        }
+        sampleBtn.addEventListener("click", addSampleEvent);
+
+    </script>
+
+</body>
+
+</html>
