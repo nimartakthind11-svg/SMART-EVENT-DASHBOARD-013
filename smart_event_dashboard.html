@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Event Dashbaord</title>
+    <title>Smart Event Dashboard</title>
     <style>
         body {
             margin: 0;
@@ -202,7 +202,7 @@
         <!-- 3RD CONTAINER -->
         <div class="dom-card">
             <h3>DOM Manipulation Demo</h3>
-            <div class="output" id="output">You Pressed: Shift</div>
+            <div class="output" id="output">You Pressed: None</div>
         </div>
 
     </div>
@@ -284,10 +284,20 @@
                                 <p>Javascipt learning session</p>`;
             eventContainer.appendChild(sample);
         }
+
         sampleBtn.addEventListener("click", addSampleEvent);
+
+        //DOM MANIPULATION
+        let output= document.getElementById("output");
+
+        function showpressedkey(event){
+           output.innerText="you pressed:"+event.key;
+        }
+        document.addEventListener("keydown",showpressedkey);
 
     </script>
 
 </body>
+
 
 </html>
